@@ -53,10 +53,12 @@ button{
     padding:10px 15px;
     border-radius:8px;
     cursor:pointer;
+    
 }
 
 button:hover{
     background:#219150;
+    
 }
 
 .stats{
@@ -123,7 +125,7 @@ select{
 
 <div class="stat">
 <h3>Stok Saat Ini</h3>
-<h2 id="stokSekarang">30</h2>
+<h2 id="stokSekarang">0</h2>
 </div>
 
 <div class="stat">
@@ -168,16 +170,25 @@ Shopee
 Tokopedia
 </option>
 
-<option value="TikTok Shop">
-TikTok Shop
+</select>
+
+<select id="jenistelur">
+<option value="">Jenis Telur</option>
+
+<option value="Kampung">
+Kampung
 </option>
 
-<option value="WhatsApp">
-WhatsApp
+<option value="Omega">
+Omega
 </option>
 
-<option value="Instagram">
-Instagram
+<option value="Puyuh">
+Puyuh
+</option>
+
+<option value="Bebek">
+Bebek
 </option>
 
 </select>
@@ -191,6 +202,9 @@ placeholder="Jumlah Tray">
 Simpan Penjualan
 </button>
 
+<button onclick="resetData()" style="background:red;">
+Reset Semua Data
+</button>
 </div>
 
 <div class="card">
@@ -206,7 +220,9 @@ Simpan Penjualan
 <th>Tanggal</th>
 <th>Pembeli</th>
 <th>Marketplace</th>
+<th>Kategori Telur</th>
 <th>Jumlah</th>
+
 
 </tr>
 
@@ -225,7 +241,7 @@ Simpan Penjualan
 <script>
 
 let stok =
-parseInt(localStorage.getItem("stok")) || 30;
+parseInt(localStorage.getItem("stok")) || 0;
 
 let totalTerjual =
 parseInt(localStorage.getItem("terjual")) || 0;
@@ -250,6 +266,7 @@ function tampilkan(){
             <td>${item.tanggal}</td>
             <td>${item.nama}</td>
             <td>${item.sumber}</td>
+            <td>${item.jenis}</td>
             <td>${item.jumlah} Tray</td>
         </tr>
         `;
@@ -290,11 +307,14 @@ function jualTelur(){
     let sumber =
     document.getElementById("sumberPesanan").value;
 
+     let jenis =
+    document.getElementById("jenistelur").value;        
+
     let jumlah = parseInt(
         document.getElementById("jumlahJual").value
     );
 
-    if(!nama || !jumlah || !sumber){
+    if(!nama || !jumlah || !jenis|| !sumber){
 
         alert("Lengkapi data");
 
@@ -323,6 +343,8 @@ function jualTelur(){
 
         sumber:sumber,
 
+        jenis:jenis,
+
         jumlah:jumlah
 
     });
@@ -349,6 +371,18 @@ function simpan(){
     );
 
     tampilkan();
+
+}
+
+function resetData(){
+
+    if(confirm("Yakin ingin menghapus semua data?")){
+
+        localStorage.clear();
+
+        location.reload();
+
+    }
 
 }
 
